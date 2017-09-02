@@ -12,7 +12,7 @@ things:
 - before producing a sample, your AudioModule must call applyModulations on the ModulationManager
  object
 
-To optimize efficiency in cases where no modulations are set up, the client may call getNumConnections on the ModulationManager and if that returns zero, it may do away with the per-sample calls to ModulationManager::applyModulations 
+To optimize efficiency in cases where no modulations are set up, the client may call getNumConnections on the ModulationManager (for example, before producing a block of samples) and if that returns zero, it may do away with the per-sample calls to ModulationManager::applyModulations 
 
 
 ## How it works:
