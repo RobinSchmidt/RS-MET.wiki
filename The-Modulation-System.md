@@ -28,7 +28,7 @@ modulator and assign the "modValue" member variable to that value (that value wi
 gathered by the ModulationManager and used for modulating things). 
 
 ModulationTargets are typically parameters of some audio-processing algorithm such as the cutoff frequency of a filter. Typically,
-clients will only use ModulatableParameter which is a subclass of ModulationTarget and Parameter.
+clients will not use the ModulationTarget class directly but only the subclass ModulatableParameter which is also a subclass of Parameter (multiple inheritance).
 A ModulationTarget subclass is required to implement doModulationUpdate() which is also called per 
 sample. There, they must use the "modulatedValue" member (which was set up by the ModulationManager 
 and now - inside the doModulationUpdate call - it contains the parameter value with all modulations 
