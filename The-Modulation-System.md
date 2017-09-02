@@ -12,6 +12,8 @@ things:
 - before producing a sample, your AudioModule must call applyModulations on the ModulationManager
  object
 
+To optimize efficiency in cases where no modulations are set up, the client may call getNumConnections on the ModulationManager and if that returns zero, it may do away with the per-sample calls to ModulationManager::applyModulations 
+
 
 ## How it works:
 
@@ -35,7 +37,7 @@ and now - inside the doModulationUpdate call - it contains the parameter value w
 applied. A ModulatableParameter will call its valueChangeCallback (inherited from Parameter), 
 which, for example, may cause a call to setCutoff(modulatedValue) on some core filter object. 
 
-ModulationConnection represents a connection between a given ModualtionSource and ModulationTarget. 
+ModulationConnection represents a connection between a given ModulationSource and ModulationTarget. 
 It also contains the strength of the connection, i.e. the depth by which some source modulates 
 some target. 
 
