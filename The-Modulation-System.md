@@ -45,4 +45,4 @@ The ModulationManager maintains arrays of all available sources and targets and,
 importantly, all the connections. It can also create new and remove existing connections. It 
 is also responsible for calling updateModulationValue on all registered ModulationSources and 
 doModulationUpdate on all affected ModulationTargets - between these sequences of calls, it gathers
-up all the source-outputs, and applies them to their targets - as defined via the connections.
+up all the source-outputs, and applies them to their targets - as defined via the connections. This sequence of calls is what happens, when the client calls applyModulations.
